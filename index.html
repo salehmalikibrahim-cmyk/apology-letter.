@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#fce1e8">
+<title>A Little Secret ♡</title>
+
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100dvh;
+  font-family:Georgia,serif;
+  background:linear-gradient(135deg,#fff0f3,#fce1e8,#fff8f0);
+  background-attachment:fixed;
+  color:#805765;
+  overflow-x:hidden;
+  text-align:center;
+}
+
+.page{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:25px 15px;
+  padding-left:max(15px,env(safe-area-inset-left));
+  padding-right:max(15px,env(safe-area-inset-right));
+  padding-bottom:max(25px,env(safe-area-inset-bottom));
+}
+
+.card{
+  width:100%;
+  max-width:430px;
+  background:rgba(255,255,255,.88);
+  border:1px solid #f5d5df;
+  border-radius:25px;
+  padding:35px 25px;
+  box-shadow:0 10px 35px rgba(190,120,145,.15);
+  position:relative;
+  z-index:2;
+}
+
+h1{color:#c47791;font-size:29px;margin:8px 0}
+.subtitle{color:#aa8290;font-size:14px;margin-bottom:28px}
+.lock{font-size:38px}
+
+.password-box{
+  display:flex;
+  align-items:center;
+  border:1px solid #e9c5d1;
+  border-radius:12px;
+  padding:0 12px;
+  background:white;
+}
+
+.password-box input{
+  flex:1;
+  min-width:0;
+  border:none;
+  outline:none;
+  padding:14px 5px;
+  font-size:16px; /* 16px mencegah zoom otomatis di iPhone */
+  font-family:inherit;
+  background:transparent;
+  color:#805765;
+}
+
+.eye{
+  border:none;
+  background:none;
+  font-size:19px;
+  cursor:pointer;
+  padding:6px;
+}
+
+.main-btn{
+  width:100%;
+  border:none;
+  border-radius:12px;
+  padding:14px;
+  margin-top:17px;
+  background:#d88da6;
+  color:white;
+  font-size:15px;
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.main-btn:active{transform:scale(.98)}
+
+.message{
+  min-height:22px;
+  font-size:13px;
+  color:#c47791;
+  margin-top:13px;
+}
+
+.footer{
+  font-size:12px;
+  color:#b99aa5;
+  margin-top:25px;
+}
+
+/* ENVELOPE */
+
+#envelopePage,#letterPage{display:none}
+
+.envelope{
+  font-size:105px;
+  line-height:1.1;
+  cursor:pointer;
+  margin:25px 0;
+  display:inline-block;
+  border:none;
+  background:none;
+  padding:0;
+  animation:float 2s infinite ease-in-out;
+}
+
+.instruction{
+  font-size:14px;
+  color:#aa8290;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-10px)}
+}
+
+/* LETTER */
+
+.letter-card{
+  max-width:520px;
+  text-align:left;
+  line-height:1.85;
+  padding:30px 25px;
+}
+
+.letter-card h2{
+  text-align:center;
+  color:#c47791;
+}
+
+.letter-card p{font-size:15px;overflow-wrap:break-word}
+
+.signature{
+  text-align:right;
+  color:#c47791;
+  margin-top:30px;
+  font-style:italic;
+}
+
+/* MUSIC */
+
+.music-btn{
+  display:block;
+  margin:0 auto;
+  border:1px solid #e5b8c8;
+  background:#fff4f7;
+  color:#b56f88;
+  border-radius:30px;
+  padding:11px 20px;
+  font-family:inherit;
+  font-size:14px;
+  cursor:pointer;
+}
+
+.music-message{
+  text-align:center;
+  font-size:12px;
+  color:#b56f88;
+  margin:8px 0 12px;
+  min-height:18px;
+}
+
+/* FALLING FLOWERS */
+
+.petal{
+  position:fixed;
+  top:-40px;
+  left:0;
+  z-index:1;
+  pointer-events:none;
+  user-select:none;
+  -webkit-user-select:none;
+  will-change:transform,opacity;
+  animation:fall linear forwards;
+}
+
+@keyframes fall{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
+  10%{opacity:.9}
+  100%{transform:translate3d(var(--drift,0px),calc(100vh + 60px),0) rotate(500deg);opacity:0}
+}
+
+@media (max-width:380px){
+  .card{padding:30px 18px}
+  h1{font-size:26px}
+  .envelope{font-size:90px}
+  .letter-card{padding:25px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<section class="page" id="loginPage">
+<div class="card">
+  <div class="lock">🔐</div>
+  <h1>A Little Secret ♡</h1>
+  <div class="subtitle">A special letter just for you</div>
+
+  <div style="font-size:19px;margin-bottom:20px">
+    Welcome, Dea ♡
+  </div>
+
+  <div class="password-box">
+    <input type="password" id="password"
+    placeholder="Enter your password..." autocomplete="off"
+    autocapitalize="off" autocorrect="off" spellcheck="false">
+
+    <button class="eye" onclick="togglePassword()" id="eye"
+    type="button" aria-label="Tampilkan atau sembunyikan password">
+      👁️
+    </button>
+  </div>
+
+  <button class="main-btn" onclick="checkPassword()" type="button">
+    Open My Letter 💌
+  </button>
+
+  <div class="message" id="message" aria-live="polite"></div>
+  <div class="footer">Made with love by Saleh ♡</div>
+</div>
+</section>
+
+<!-- ENVELOPE -->
+
+<section class="page" id="envelopePage">
+<div class="card">
+  <h1>For Dea ♡</h1>
+  <p>Someone has a little message for you.</p>
+
+  <button class="envelope" onclick="openLetter()" type="button"
+  aria-label="Buka surat">
+    💌
+  </button>
+
+  <div class="instruction">
+    Tap the envelope to open your letter ♡
+  </div>
+</div>
+</section>
+
+<!-- LETTER -->
+
+<section class="page" id="letterPage">
+<div class="card letter-card">
+
+  <h2>A Letter For You ♡</h2>
+
+  <button class="music-btn" onclick="toggleMusic()" id="musicButton" type="button">
+    ♫ Play Music
+  </button>
+
+  <p class="music-message" id="musicMessage" aria-live="polite"></p>
+
+  <p>Sayangg, maafin akuu yaa...</p>
+
+  <p>
+    Maaf karena kemarin aku udah bikin kamu kecewa
+    atau bahkan bikin hati kamu sakit. Maafin juga
+    aku yang sampai sekarang masih slow response.
+  </p>
+
+  <p>
+    Aku tau kok kamu kesel, sebel sama aku.
+    Aku bisa ngerasain itu dari cara kamu ngetik.
+    Kamu beda dari biasanya.
+  </p>
+
+  <p>
+    Jadi, walaupun kamu bilang, "Aku udah nggak
+    marah kok", aku tahu mungkin sebenarnya kamu
+    masih marah sama aku.
+  </p>
+
+  <p>Sayanggg, maafin akuuu yaaa. 🥺</p>
+
+  <p>
+    Mungkin aku juga bisa dibilang laki-laki yang
+    kurang effort, bahkan buat sekadar beli bunga
+    atau cokelat sebagai permintaan maaf.
+  </p>
+
+  <p>
+    Maaf yaaa, aku cuma bisa bikin ini buat kamu.
+    Aku berharap setidaknya website kecil ini bisa
+    jadi bukti kalau aku benar-benar mau minta
+    maaf sama kamu.
+  </p>
+
+  <p>
+    Aku nggak mau maksa kamu buat langsung maafin
+    aku. Aku cuma pengen kamu tahu kalau aku
+    nyesel udah bikin kamu kecewa.
+  </p>
+
+  <p>Lovee youu, sayangg. ♡</p>
+
+  <div class="signature">
+    From,<br>
+    Saleh Malik Ibrahim ♡
+  </div>
+
+</div>
+</section>
+
+<!-- MUSIK MP3 LOKAL (letakkan music.mp3 di folder yang sama dengan index.html) -->
+
+<audio id="backgroundMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let wrongAttempts=0;
+let passwordVisible=false;
+let flowersStarted=false;
+
+const music=document.getElementById("backgroundMusic");
+const musicButton=document.getElementById("musicButton");
+const musicMessage=document.getElementById("musicMessage");
+
+function togglePassword(){
+  const input=document.getElementById("password");
+  passwordVisible=!passwordVisible;
+  input.type=passwordVisible?"text":"password";
+  document.getElementById("eye").textContent=
+    passwordVisible?"🙈":"👁️";
+}
+
+function checkPassword(){
+  // abaikan huruf besar/kecil dan spasi berlebih
+  const input=document.getElementById("password").value
+    .trim().replace(/\s+/g," ").toLowerCase();
+  const message=document.getElementById("message");
+
+  if(input==="27 oktober 2024"){
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("envelopePage").style.display="flex";
+    window.scrollTo(0,0);
+    startFlowers();
+  }else{
+    wrongAttempts++;
+    message.textContent=wrongAttempts===1
+      ?"Passwordnya belum tepat, coba lagi ya ♡"
+      :"Passwordnya 27 Oktober 2024 ♡";
+  }
+}
+
+document.getElementById("password").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkPassword();
+});
+
+function openLetter(){
+  document.getElementById("envelopePage").style.display="none";
+  document.getElementById("letterPage").style.display="flex";
+  window.scrollTo(0,0);
+}
+
+/* BUNGA JATUH */
+
+function createPetal(){
+  if(document.hidden)return; // jangan menumpuk saat tab tidak aktif
+
+  const flowers=["🌸","🌷","🌺","💮"];
+  const petal=document.createElement("div");
+  petal.className="petal";
+  petal.textContent=flowers[Math.floor(Math.random()*flowers.length)];
+
+  petal.style.left=Math.random()*96+"vw";
+  petal.style.fontSize=(14+Math.random()*15)+"px";
+  petal.style.animationDuration=(5+Math.random()*5)+"s";
+  petal.style.setProperty("--drift",(Math.random()*120-60)+"px");
+
+  petal.addEventListener("animationend",()=>petal.remove());
+  document.body.appendChild(petal);
+}
+
+function startFlowers(){
+  if(flowersStarted)return;
+  flowersStarted=true;
+  createPetal();
+  setInterval(createPetal,450);
+}
+
+/* MUSIK */
+
+function setMusicUI(playing){
+  musicButton.textContent=playing?"♫ Pause Music":"♫ Play Music";
+}
+
+music.addEventListener("play",()=>setMusicUI(true));
+music.addEventListener("pause",()=>setMusicUI(false));
+
+async function toggleMusic(){
+  if(music.paused){
+    try{
+      music.volume=0.7;
+      await music.play();
+      musicMessage.textContent="";
+    }catch(error){
+      setMusicUI(false);
+      musicMessage.textContent=
+        "Musik belum tersedia. Pastikan music.mp3 sudah diupload ♡";
+    }
+  }else{
+    music.pause();
+  }
+}
+</script>
+
+</body>
+</html>
